@@ -2,7 +2,7 @@
 
 ## 목차
 * [Party (모임)](#party-----)
-  + [GET /v1/parties/{partyId}](#get--v1-parties--partyid-)
+  + [GET /v1/parties/{partyId}](#get-/v1/parties/{partyid})
   + [POST /v1/parties](#post--v1-parties)
   + [PUT /v1/parties/{partyId}/name](#put--v1-parties--partyid--name)
   + [PUT /v1/parties/{partyId}/schedule](#put--v1-parties--partyid--schedule)
