@@ -117,10 +117,6 @@
 
 ***
 
-## [검토] 모임 종료 처리 일배치
-- 모임 종료일자에 도달하면 자정에 배치 실행
-- 모임 종료 처리
-
 ## Participant (참여자)
 
 ### GET /v1/parties/{partyId}/participants
@@ -175,7 +171,7 @@
 
 ### PUT /v1/parties/{partyId}/participants/{participantId}
 - 모임 참여자 정보 수정
-- [검토] 허수아비일 땐 모임 생성자만, 참여자가 입장했을 땐 참여자만 수정 가능하게 하기?
+- 허수아비일 땐 모임 생성자만, 참여자가 입장했을 땐 참여자만 수정 가능
 
 #### Request
 ##### Body
@@ -223,12 +219,20 @@ order={createdAt | amount}
     "place" : "",
     "amount" : "",
     "category" : "",
-    "paymentParticipants" : [
-      {
-        "id" : "",
-        "name" : ""
-      }
-    ]
+    "paymentParticipants" : {
+      "payments" : [
+        {
+          "id" : "",
+          "name" : ""
+        }
+      ],
+      "withs" : [
+        {
+          "id" : "",
+          "name" : ""
+        }
+      ]
+    }
   }
 ]
 ```
