@@ -1,0 +1,361 @@
+# N-bbang API
+
+## Party (모임)
+### GET /v1/parties/{partyId}
+- 모임 정보 조회
+
+#### Response
+##### Body
+```json
+{
+  "id" : "",
+  "name" : "",
+  "description" : "",
+  "startAt" : "",
+  "endAt" : "",
+  "createdAt" : ""
+}
+```
+
+***
+
+### POST /v1/parties
+- 모임 등록
+
+#### Request
+##### Body
+```json
+{
+  "name" : "",
+  "description" : "",
+  "startAt" : "",
+  "endAt": ""
+}
+```
+
+#### Response
+##### Body
+```json
+{
+  "id" : ""
+}
+```
+
+***
+
+### PUT /v1/parties/{partyId}/name
+- 모임명 수정
+
+#### Request
+##### Body
+```json
+{
+  "name" : ""
+}
+```
+
+#### Response
+##### Body
+```json
+{
+  "id" : ""
+}
+```
+
+***
+
+### PUT /v1/parties/{partyId}/schedule
+- 모임일정 수정
+
+#### Request
+##### Body
+```json
+{
+  "startAt" : "",
+  "endAt" : ""
+}
+```
+
+#### Response
+##### Body
+```json
+{
+  "id" : ""
+}
+```
+
+***
+
+### DELETE /v1/parties/{partyId}
+- 모임 삭제
+
+***
+
+## [검토] 모임 종료 처리 일배치
+- 모임 종료일자에 도달하면 자정에 배치 실행
+- 모임 종료 처리
+
+## Participant (참여자)
+
+### GET /v1/parties/{partyId}/participants
+- 모임 참여자 목록 조회
+
+#### Response
+##### Body
+```json
+[
+  {
+    "id" : "",
+    "name" : "",
+    "email" : ""
+  }
+]
+```
+
+***
+
+### POST /v1/parties/{partyId}/participants
+- 모임 참여자 등록
+- 요청/응답 바디 array
+
+#### Request
+##### Body
+```json
+[
+  {
+    "name" : "",
+    "email" : "{optional}"
+  }
+]
+```
+
+#### Response
+##### Body
+```json
+[
+  {
+    "id" : "",
+    "name" : ""
+  }
+]
+```
+
+***
+
+### POST /v1/parties/{partyId}/participants/{participantId}
+- 모임 참여하기
+
+***
+
+### PUT /v1/parties/{partyId}/participants/{participantId}
+- 모임 참여자 정보 수정
+- [검토] 허수아비일 땐 모임 생성자만, 참여자가 입장했을 땐 참여자만 수정 가능하게 하기?
+
+#### Request
+##### Body
+```json
+{
+  "name" : "",
+  "email" : "{optional}"
+}
+```
+
+#### Response
+##### Body
+```json
+{
+  "id" : ""
+}
+```
+
+***
+
+### DELETE /v1/parties/{partyId}/participants/{participantId}
+- 모임 참여자 삭제 (모임에서 나가기)
+
+***
+
+## Payment (결제)
+
+### GET /v1/parties/{partyId}/payments
+- 모임 결제 내역 목록 조회
+
+#### Response
+##### Body
+```json
+[
+  {
+    "id" : "",
+    "name" : "",
+    "place" : "",
+    "amount" : "",
+    "category" : "",
+    "paymentParticipantsTotalCount" : 0,
+    "paymentParticipants" : [
+      {
+        "id" : "",
+        "name" : ""
+      }
+    ]
+  }
+]
+```
+- paymentParticipants는 사용 참여자 정보
+- [검토] paymentParticipants 목록에 2명 정보만 보여주고 나머지 인원 토탈 카운트로 표현할지? (트리플 화면 참고), 전체 다 보여줄지 검토
+- [검토] 트리플은 결제내역별 순서 있음. 순서 편집 기능 추가 여부
+
+***
+
+### GET /v1/parties/{partyId}/payments/{paymentId}
+- 모임 결제 내역 상세 조회
+
+#### Response
+##### Body
+```json
+[
+  {
+    "id" : "",
+    "name" : "",
+    "place" : "",
+    "amount" : "",
+    "category" : "",
+    "paymentParticipants" : {
+      "payments" : [
+        {
+          "id" : "",
+          "name" : ""
+        }
+      ],
+      "withs" : [
+        {
+          "id" : "",
+          "name" : ""
+        }
+      ]
+    }
+  }
+]
+```
+
+***
+
+### POST /v1/parties/{partyId}/payments
+- 결제 내역 추가
+
+#### Request
+##### Body
+```json
+{
+  "name" : "",
+  "place" : "",
+  "amount" : "",
+  "category" : "",
+  "paymentParticipants" : {
+    "paymentParticipantIds" : [
+      ""
+    ],
+    "withParticipantIds" : [
+      ""
+    ]
+  }
+}
+```
+
+#### Response
+##### Body
+```json
+{
+  "id" : ""
+}
+```
+
+***
+
+### PUT /v1/parties/{partyId}/payments/{paymentId}
+- 결제 내역 수정
+
+#### Request
+##### Body
+```json
+{
+  "name" : "",
+  "place" : "",
+  "amount" : "",
+  "category" : "",
+  "paymentParticipants" : {
+    "paymentParticipantIds" : [
+      ""
+    ],
+    "withParticipantIds" : [
+      ""
+    ]
+  }
+}
+```
+
+#### Response
+##### Body
+```json
+{
+  "id" : ""
+}
+```
+
+***
+
+### DELETE /v1/parties/{partyId}/payments/{paymentIds}
+- 결제 내역 삭제
+- id 목록을 받아서 여러건 삭제
+
+## Statistics (통계)
+
+
+### GET /v1/parties/{partyId}/stats/totality
+- 총 지출 금액
+
+#### Response
+##### Body
+```json
+{
+  "total" : ""
+}
+```
+- 결제 목록은 결제 내역 목록 API 사용
+- 카테고리별 목록, 그래프는 FE에서 처리
+
+### GET /v1/parties/{partyId}/stats/settlement
+- 정산내역
+- 누가 누구에게, 얼마를
+
+#### Response
+##### Body
+```json
+[
+  {
+    "from" : { "id" : "", "name" : ""},
+    "to" : { "id" : "", "name" : ""},
+    "amount" : 0
+  }
+]
+```
+
+***
+
+### GET /v1/parties/{partyId}/stats/individual
+- 정산내역
+- 개인별 지출 금액
+
+#### Response
+##### Body
+```json
+[
+  {
+    "id" : "",
+    "name" : "",
+    "expenditureAmount" : 0,
+    "paymentAmount" : 0
+  }
+]
+```
+- expenditureAmount : 지출 금액
+- paymentAmount : 결제 금액
