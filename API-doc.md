@@ -1,5 +1,31 @@
 # N-bbang API
 
+## 목차
+* [Party (모임)](#party-----)
+  + [GET /v1/parties/{partyId}](#get--v1-parties--partyid-)
+  + [POST /v1/parties](#post--v1-parties)
+  + [PUT /v1/parties/{partyId}/name](#put--v1-parties--partyid--name)
+  + [PUT /v1/parties/{partyId}/schedule](#put--v1-parties--partyid--schedule)
+  + [DELETE /v1/parties/{partyId}](#delete--v1-parties--partyid-)
+* [Participant (참여자)](#participant------)
+  + [GET /v1/parties/{partyId}/participants](#get--v1-parties--partyid--participants)
+  + [POST /v1/parties/{partyId}/participants](#post--v1-parties--partyid--participants)
+  + [POST /v1/parties/{partyId}/participants/{participantId}](#post--v1-parties--partyid--participants--participantid-)
+  + [PUT /v1/parties/{partyId}/participants/{participantId}](#put--v1-parties--partyid--participants--participantid-)
+  + [DELETE /v1/parties/{partyId}/participants/{participantId}](#delete--v1-parties--partyid--participants--participantid-)
+* [Payment (결제)](#payment-----)
+  + [GET /v1/parties/{partyId}/payments](#get--v1-parties--partyid--payments)
+  + [GET /v1/parties/{partyId}/payments/{paymentId}](#get--v1-parties--partyid--payments--paymentid-)
+  + [POST /v1/parties/{partyId}/payments](#post--v1-parties--partyid--payments)
+  + [PUT /v1/parties/{partyId}/payments/{paymentId}](#put--v1-parties--partyid--payments--paymentid-)
+  + [DELETE /v1/parties/{partyId}/payments/{paymentIds}](#delete--v1-parties--partyid--payments--paymentids-)
+* [Statistics (통계)](#statistics-----)
+  + [GET /v1/parties/{partyId}/stats/totality](#get--v1-parties--partyid--stats-totality)
+  + [GET /v1/parties/{partyId}/stats/settlement](#get--v1-parties--partyid--stats-settlement)
+  + [GET /v1/parties/{partyId}/stats/individual](#get--v1-parties--partyid--stats-individual)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 ## Party (모임)
 ### GET /v1/parties/{partyId}
 - 모임 정보 조회
