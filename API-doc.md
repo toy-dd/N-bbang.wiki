@@ -206,6 +206,13 @@
 ### GET /v1/parties/{partyId}/payments
 - 모임 결제 내역 목록 조회
 
+#### Request
+##### Parameter
+```
+includeParticipants=true
+order={createdAt | amount}
+```
+
 #### Response
 ##### Body
 ```json
@@ -216,7 +223,6 @@
     "place" : "",
     "amount" : "",
     "category" : "",
-    "paymentParticipantsTotalCount" : 0,
     "paymentParticipants" : [
       {
         "id" : "",
@@ -227,7 +233,6 @@
 ]
 ```
 - paymentParticipants는 사용 참여자 정보
-- [검토] paymentParticipants 목록에 2명 정보만 보여주고 나머지 인원 토탈 카운트로 표현할지? (트리플 화면 참고), 전체 다 보여줄지 검토
 - [검토] 트리플은 결제내역별 순서 있음. 순서 편집 기능 추가 여부
 
 ***
