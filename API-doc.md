@@ -70,33 +70,13 @@
 ***
 
 ### PUT /v1/parties/{partyId}/name
-- 모임명 수정
+- 모임 수정
 
 #### Request
 ##### Body
 ```json
 {
   "name" : ""
-}
-```
-
-#### Response
-##### Body
-```json
-{
-  "id" : ""
-}
-```
-
-***
-
-### PUT /v1/parties/{partyId}/schedule
-- 모임일정 수정
-
-#### Request
-##### Body
-```json
-{
   "startAt" : "",
   "endAt" : ""
 }
