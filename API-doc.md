@@ -69,7 +69,7 @@
 
 ***
 
-### PUT /v1/parties/{partyId}/name
+### PUT /v1/parties/{partyId}
 - 모임 수정
 
 #### Request
