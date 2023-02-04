@@ -75,7 +75,8 @@
 ##### Body
 ```json
 {
-  "name" : ""
+  "name" : "",
+  "description" : "",
   "startAt" : "",
   "endAt" : ""
 }
