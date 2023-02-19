@@ -99,6 +99,28 @@
 
 ***
 
+### POST /v1/parties/{partyId}/enter
+- 모임 참여 (초대코드 통해서 redirect)
+
+#### Request
+##### Body
+```json
+{
+  "name" : "",
+  "email" : ""
+}
+```
+
+#### Response
+##### Body
+```json
+{
+  "id" : ""
+}
+```
+
+***
+
 ## Participant (참여자)
 
 ### GET /v1/parties/{partyId}/participants
@@ -148,6 +170,8 @@
 
 ### POST /v1/parties/{partyId}/participants/{participantId}
 - 모임 참여하기
+- [TODO 논의] POST /v1/parties/{partyId}/enter로 대체
+
 
 ***
 
