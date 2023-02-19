@@ -38,7 +38,8 @@
   "description" : "",
   "startAt" : "",
   "endAt" : "",
-  "createdAt" : ""
+  "createdAt" : "",
+  "invitationCode" : ""
 }
 ```
 
@@ -62,7 +63,8 @@
 ##### Body
 ```json
 {
-  "id" : ""
+  "id" : "",
+  "invitationCode" : ""
 }
 ```
 
@@ -117,7 +119,7 @@
 ***
 
 ### POST /v1/parties/{partyId}/participants
-- 모임 참여자 등록
+- 모임 참여자 등록 (허수아비 등록)
 - 요청/응답 바디 array
 
 #### Request
