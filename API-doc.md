@@ -10,6 +10,7 @@
   + [GET /v1/parties/{partyId}/participants](#get-v1partiespartyidparticipants)
   + [POST /v1/parties/{partyId}/participants](#post-v1partiespartyidparticipants)
   + [POST /v1/parties/{partyId}/participants/{participantId}](#post-v1partiespartyidparticipantsparticipantid)
+  + [POST /v1/parties/{partyId}/participants/enter](#post-v1partiespartyidparticipantsenter)
   + [PUT /v1/parties/{partyId}/participants/{participantId}](#put-v1partiespartyidparticipantsparticipantid)
   + [DELETE /v1/parties/{partyId}/participants/{participantId}](#delete-v1partiespartyidparticipantsparticipantid)
 * [Payment (결제)](#payment-결제)
@@ -99,28 +100,6 @@
 
 ***
 
-### POST /v1/parties/{partyId}/enter
-- 모임 참여 (초대코드 통해서 redirect)
-
-#### Request
-##### Body
-```json
-{
-  "name" : "",
-  "email" : ""
-}
-```
-
-#### Response
-##### Body
-```json
-{
-  "id" : ""
-}
-```
-
-***
-
 ## Participant (참여자)
 
 ### GET /v1/parties/{partyId}/participants
@@ -141,7 +120,7 @@
 ***
 
 ### POST /v1/parties/{partyId}/participants
-- 모임 참여자 등록 (허수아비 등록)
+- 모임 참여자 목록 추가 (모임 생성자가 허수아비로 사전 등록)
 - 요청/응답 바디 array
 
 #### Request
@@ -168,9 +147,26 @@
 
 ***
 
-### POST /v1/parties/{partyId}/participants/{participantId}
-- 모임 참여하기
-- [TODO 논의] POST /v1/parties/{partyId}/enter로 대체
+### POST /v1/parties/{partyId}/participants/enter
+- 모임 참여하기 (초대코드 통해서 redirect)
+- 미리 만들어져있는 허수아비에 등록
+
+#### Request
+##### Body
+```json
+{
+  "name" : "",
+  "email" : ""
+}
+```
+
+#### Response
+##### Body
+```json
+{
+  "id" : ""
+}
+```
 
 
 ***
