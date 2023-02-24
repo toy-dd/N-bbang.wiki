@@ -9,7 +9,6 @@
 * [Participant (참여자)](#participant-참여자)
   + [GET /v1/parties/{partyId}/participants](#get-v1partiespartyidparticipants)
   + [POST /v1/parties/{partyId}/participants](#post-v1partiespartyidparticipants)
-  + [POST /v1/parties/{partyId}/participants/{participantId}](#post-v1partiespartyidparticipantsparticipantid)
   + [POST /v1/parties/{partyId}/participants/enter](#post-v1partiespartyidparticipantsenter)
   + [PUT /v1/parties/{partyId}/participants/{participantId}](#put-v1partiespartyidparticipantsparticipantid)
   + [DELETE /v1/parties/{partyId}/participants/{participantId}](#delete-v1partiespartyidparticipantsparticipantid)
